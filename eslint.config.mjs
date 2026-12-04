@@ -1,7 +1,7 @@
 import angular from '@angular-eslint/eslint-plugin';
 import parser from '@typescript-eslint/parser';
 
-export default [{
+const typescript = {
     files: ['**/*.ts'],
     languageOptions: { parser },
     plugins: { '@angular-eslint': angular },
@@ -17,4 +17,6 @@ export default [{
         '@angular-eslint/use-pipe-transform-interface': 'error',
         'no-debugger': 'error'
     }
-}];
+};
+
+export default [{ ignores: ['dist/**'] }, typescript];

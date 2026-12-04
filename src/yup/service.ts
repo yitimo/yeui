@@ -1,8 +1,7 @@
 import { Injectable, Injector } from '@angular/core';
 
-import { ComponentType, Config, DialogConfig, ContainerConfig, CustomConfig,
+import { ComponentType, DialogConfig, ContainerConfig, CustomConfig,
     ToastConfig, DIALOG_DATA, TOAST_DATA, LoadConfig, LOAD_DATA } from './base/common';
-import { RootRef } from './base/root.ref';
 import { Container } from './base/container';
 import { ContainerRef } from './base/container.ref';
 

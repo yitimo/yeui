@@ -24,8 +24,6 @@ import { dialog, mask } from '../animations';
 export class DialogContainerComponent {
     public animationStateChange = new EventEmitter<AnimationEvent>();
     public _state: 'void' | 'enter' | 'exit' = 'enter';
-    private isAnimating = false;
-    private disposeFn: (() => void) | null;
     @ViewChild(ContainerHostDirective, { static: true }) private host: ContainerHostDirective;
     constructor(
         private changeDetectorRef: ChangeDetectorRef,
@@ -36,14 +34,12 @@ export class DialogContainerComponent {
     }
     public _onAnimationDone(event: AnimationEvent) {
         this.animationStateChange.emit(event);
-        this.isAnimating = false;
     }
-        /** Callback, invoked when an animation on the host starts. */
+    /** Callback, invoked when an animation on the host starts. */
     public _onAnimationStart(event: AnimationEvent) {
-        this.isAnimating = true;
         this.animationStateChange.emit(event);
     }
-        /** Starts the dialog exit animation. */
+    /** Starts the dialog exit animation. */
     public _startExitAnimation(): void {
         this._state = 'exit';
         // Mark the container for check so it can react if the

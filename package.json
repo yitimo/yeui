@@ -6,6 +6,16 @@
   "main": "./dist/fesm2022/yeui.mjs",
   "module": "./dist/fesm2022/yeui.mjs",
   "types": "./dist/types/yeui.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/yeui.d.ts",
+      "default": "./dist/fesm2022/yeui.mjs"
+    },
+    "./package.json": {
+      "default": "./package.json"
+    }
+  },
+  "sideEffects": false,
   "files": [
     "dist/fesm2022",
     "dist/types",
@@ -17,7 +27,8 @@
     "prepack": "npm run build",
     "pack": "yarn pack --ignore-scripts --filename linktest.tgz",
     "link": "npm run pack && tar -zxf linktest.tgz && rimraf ../yeui-test/node_modules/yeui && mv package ../yeui-test/node_modules/yeui",
-    "lint": "eslint index.ts src"
+    "lint": "eslint index.ts src",
+    "test": "npm run build && node --test tests/*.test.mjs"
   },
   "repository": {
     "type": "git",
