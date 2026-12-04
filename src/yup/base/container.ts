@@ -1,6 +1,6 @@
 import {
     Injectable,
-    ComponentFactoryResolver,
+    EnvironmentInjector,
     ApplicationRef,
     Injector
 } from '@angular/core';
@@ -13,7 +13,7 @@ let nextUniqueId = 0;
 export class Container {
     private rootContainerDOM: HTMLElement;
     constructor(
-        private componentFactoryResolver: ComponentFactoryResolver,
+        private environmentInjector: EnvironmentInjector,
         private appRef: ApplicationRef,
         private injector: Injector
     ) {}
@@ -29,7 +29,7 @@ export class Container {
         return new ContainerRef(
             new RootRef(
                 dom,
-                this.componentFactoryResolver,
+                this.environmentInjector,
                 this.appRef,
                 this.injector
             ),

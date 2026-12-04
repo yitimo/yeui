@@ -1,11 +1,6 @@
-import { AnimationEvent } from '@angular/animations';
 import { DialogContainerComponent } from './container';
-import { RootRef } from '../base/root.ref';
 import { ContainerRef } from '../base/container.ref';
-import { Observable } from 'rxjs/Observable';
-import { Subject } from 'rxjs/Subject';
-import 'rxjs/add/observable/from';
-import 'rxjs/add/operator/filter';
+import { Subject, filter, take } from 'rxjs';
 
 let uniqueId = 0;
 
@@ -18,8 +13,10 @@ export class DialogRef<T> {
         private containerComponent: DialogContainerComponent,
         private readonly id: string = `yup-dialog-${uniqueId++}`
     ) {
-        Observable.from(containerComponent.animationStateChange)
-        .filter((event: AnimationEvent) => event.phaseName === 'done' && event.toState === 'exit')
+        containerComponent.animationStateChange.pipe(
+            filter(event => event.phaseName === 'done' && event.toState === 'exit'),
+            take(1)
+        )
         .subscribe(() => {
             this.containerRef.removeComponent();
             this.afterClosed.next(this.result);
@@ -30,10 +27,6 @@ export class DialogRef<T> {
     public close(result?: any) {
         // 执行关闭动画
         this.result = result;
-        // Transition the backdrop in parallel to the dialog.
-        Observable.from(this.containerComponent.animationStateChange)
-            .filter((event: AnimationEvent) => event.phaseName === 'start')
-            .subscribe();
         this.containerComponent._startExitAnimation();
     }
     public afterClose() {

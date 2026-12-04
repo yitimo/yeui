@@ -1,6 +1,5 @@
 import { Directive, Component, HostBinding, Input, ChangeDetectionStrategy, ViewEncapsulation,
 OnChanges, SimpleChanges, ContentChild, ContentChildren, QueryList, AfterContentInit } from '@angular/core';
-// tslint:disable:max-classes-per-file
 /**
  * <div ye-cells>
  *  <div cell>
@@ -11,6 +10,7 @@ OnChanges, SimpleChanges, ContentChild, ContentChildren, QueryList, AfterContent
  * </div>
  */
 @Directive({
+    standalone: false,
     selector: 'div[head]'
 })
 export class CellHdDirective {
@@ -18,6 +18,7 @@ export class CellHdDirective {
 }
 
 @Directive({
+    standalone: false,
     selector: 'div[body]'
 })
 export class CellBdDirective {
@@ -25,6 +26,7 @@ export class CellBdDirective {
 }
 
 @Directive({
+    standalone: false,
     selector: 'div[foot]'
 })
 export class CellFtDirective {
@@ -32,6 +34,7 @@ export class CellFtDirective {
 }
 
 @Directive({
+    standalone: false,
     selector: 'div[cell]'
 })
 export class CellDirective implements AfterContentInit {
@@ -66,6 +69,7 @@ export class CellDirective implements AfterContentInit {
 }
 
 @Directive({
+    standalone: false,
     selector: 'div[ye-cells]'
 })
 export class CellsDirective implements AfterContentInit {

@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { YUPService } from './service';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { Container } from './base/container';
 import { ContainerHostDirective } from './base/container-host';
@@ -19,13 +18,8 @@ import { LoadComponent } from './load/template';
         ToastContainerComponent, ToastComponent,
         LoadContainerComponent, LoadComponent
     ],
-    imports: [ BrowserAnimationsModule, CommonModule ],
+    imports: [CommonModule],
     exports: [],
-    providers: [YUPService, Container],
-    entryComponents: [
-        DialogComponent, DialogContainerComponent,
-        ToastContainerComponent, ToastComponent,
-        LoadContainerComponent, LoadComponent
-    ]
+    providers: [YUPService, Container]
 })
 export class YupModule {}

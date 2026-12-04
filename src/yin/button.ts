@@ -2,9 +2,9 @@ import {
     Component, Input, ViewEncapsulation, ChangeDetectionStrategy,
     OnChanges, SimpleChanges, HostBinding
 } from '@angular/core';
-// tslint:disable:max-classes-per-file
 
 @Component({
+    standalone: false,
     selector: 'ye-button-plain',
     template: `<i class="weui-loading" *ngIf="loadingC"></i><ng-content></ng-content>`,
     encapsulation: ViewEncapsulation.None,
@@ -60,6 +60,7 @@ export class PlainButtonComponent implements OnChanges {
 }
 
 @Component({
+    standalone: false,
     selector: 'ye-button',
     template: `<i class="weui-loading" *ngIf="loadingC"></i><ng-content></ng-content>`,
     encapsulation: ViewEncapsulation.None,

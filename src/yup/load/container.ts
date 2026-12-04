@@ -1,14 +1,14 @@
+import { AnimationEvent } from '@angular/animations';
 import {
-    ComponentFactoryResolver, Injector, Component, ViewContainerRef, ViewChild,
+    Injector, Component, ViewChild,
     EventEmitter, ChangeDetectorRef, ChangeDetectionStrategy, Inject, ComponentRef, ViewEncapsulation
 } from '@angular/core';
 import { ComponentType, CONTAINER_DATA } from '../base/common';
 import { ContainerHostDirective } from '../base/container-host';
-import { RootRef } from '../base/root.ref';
-import { ContainerRef } from '../base/container.ref';
 import { load, mask } from '../animations';
 
 @Component({
+    standalone: false,
     template: `
         <div class="weui-mask" [@mask]="(data.background === 'transition' || data.background === 'loose') ? 'exit' : _state"></div>
 
@@ -23,12 +23,8 @@ import { load, mask } from '../animations';
 export class LoadContainerComponent {
     public animationStateChange = new EventEmitter<AnimationEvent>();
     public _state: 'void' | 'enter' | 'exit' = 'enter';
-    private isAnimating = false;
-    private disposeFn: (() => void) | null;
-    @ViewChild(ContainerHostDirective) private host: ContainerHostDirective;
+    @ViewChild(ContainerHostDirective, { static: true }) private host: ContainerHostDirective;
     constructor(
-        private viewContainerRef: ViewContainerRef,
-        private componentFactoryResolver: ComponentFactoryResolver,
         private changeDetectorRef: ChangeDetectorRef,
         @Inject(CONTAINER_DATA) public data: any
     ) {}
@@ -37,14 +33,12 @@ export class LoadContainerComponent {
     }
     public _onAnimationDone(event: AnimationEvent) {
         this.animationStateChange.emit(event);
-        this.isAnimating = false;
     }
-        /** Callback, invoked when an animation on the host starts. */
+    /** Callback, invoked when an animation on the host starts. */
     public _onAnimationStart(event: AnimationEvent) {
-        this.isAnimating = true;
         this.animationStateChange.emit(event);
     }
-        /** Starts the dialog exit animation. */
+    /** Starts the dialog exit animation. */
     public _startExitAnimation(): void {
         this._state = 'exit';
         // Mark the container for check so it can react if the

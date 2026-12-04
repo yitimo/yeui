@@ -1,7 +1,7 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-    // tslint:disable-next-line:pipe-naming
+    standalone: false,
     name: 'ytmTime'
 })
 

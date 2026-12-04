@@ -5,6 +5,10 @@ include weui and more under angular
 I will edit it soon :)
 
 ## 使用
+yeui 2.x 适用于 Angular 21.2.27 及之后的 21.x 补丁版本，需要 RxJS 7.8.2 或更高的 7.x 版本。请从包入口 `yeui` 导入模块和组件。
+
+从源码构建时，使用 Node.js 22.19 和 Yarn Classic，先运行 `yarn install --frozen-lockfile`，再运行 `npm run build`。
+
 ```
 npm install --save yeui
 ```
@@ -12,15 +16,27 @@ or
 ```
 yarn add yeui
 ```
-## YUP (yeui.popup)
-yeui中的弹出式消息组件，使用的是仿照 material2 的实现，动态创建angular组件
-1. 在跟模块中引入
 
-        import { YUPModule } from 'yeui';
+## 打包与发布
+
+在仓库根目录运行 `npm pack` 可生成本地安装包。例如，2.0.0 会生成 `yeui-2.0.0.tgz`。可以用 `npm publish ./yeui-2.0.0.tgz --dry-run` 检查内容，正式发布时去掉 `--dry-run` 即可使用同一份文件。Yarn Classic 1.22.22 也支持 `yarn pack`。两个打包命令都会通过 `prepack` 重新构建。
+
+## YUP (yeui.popup)
+
+yeui中的弹出式消息组件，使用的是仿照 material2 的实现，动态创建angular组件
+
+1. 使用 NgModule 时，在应用根模块中导入 `BrowserAnimationsModule` 和 `YupModule`。
+
+        import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+        import { YupModule } from 'yeui';
+
         @NgModule({
-            import: [YUPModule]
+            imports: [BrowserAnimationsModule, YupModule]
         })
         export class AppModule {}
+
+   使用 `bootstrapApplication` 时，在根部的 `providers` 注册 `provideAnimations()`，并用 `importProvidersFrom(YupModule)` 注册弹窗服务。测试中可以使用 `provideNoopAnimations()`。懒加载模块按需导入 `YupModule` 即可。
+
 2. 页面中引入Yup
 
         import { Yup } from 'yeui';

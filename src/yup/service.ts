@@ -1,9 +1,7 @@
-import { Injectable, ApplicationRef, ComponentFactoryResolver, Injector, InjectionToken,
-    ComponentRef, EmbeddedViewRef } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 
-import { ComponentType, PortalInjector, Config, DialogConfig, ContainerConfig, CustomConfig,
+import { ComponentType, DialogConfig, ContainerConfig, CustomConfig,
     ToastConfig, DIALOG_DATA, TOAST_DATA, LoadConfig, LOAD_DATA } from './base/common';
-import { RootRef } from './base/root.ref';
 import { Container } from './base/container';
 import { ContainerRef } from './base/container.ref';
 
@@ -159,33 +157,42 @@ export class YUPService {
         config: any = {},
         popupRef: any,
         dialogContainer: DialogContainerComponent
-    ): PortalInjector {
-        const injectionTokens = new WeakMap();
-        injectionTokens.set(DialogRef, popupRef);
-        injectionTokens.set(DialogContainerComponent, dialogContainer);
-        injectionTokens.set(DIALOG_DATA, config);
-        return new PortalInjector(this.injector, injectionTokens);
+    ): Injector {
+        return Injector.create({
+            parent: this.injector,
+            providers: [
+                { provide: DialogRef, useValue: popupRef },
+                { provide: DialogContainerComponent, useValue: dialogContainer },
+                { provide: DIALOG_DATA, useValue: config }
+            ]
+        });
     }
     private createToastInjector<T>(
         config: any = {},
         popupRef: any,
         toastContainer: ToastContainerComponent
-    ): PortalInjector {
-        const injectionTokens = new WeakMap();
-        injectionTokens.set(ToastRef, popupRef);
-        injectionTokens.set(ToastContainerComponent, toastContainer);
-        injectionTokens.set(TOAST_DATA, config);
-        return new PortalInjector(this.injector, injectionTokens);
+    ): Injector {
+        return Injector.create({
+            parent: this.injector,
+            providers: [
+                { provide: ToastRef, useValue: popupRef },
+                { provide: ToastContainerComponent, useValue: toastContainer },
+                { provide: TOAST_DATA, useValue: config }
+            ]
+        });
     }
     private createLoadInjector<T>(
         config: any = {},
         popupRef: any,
         loadContainer: LoadContainerComponent
-    ): PortalInjector {
-        const injectionTokens = new WeakMap();
-        injectionTokens.set(LoadRef, popupRef);
-        injectionTokens.set(LoadContainerComponent, loadContainer);
-        injectionTokens.set(LOAD_DATA, config);
-        return new PortalInjector(this.injector, injectionTokens);
+    ): Injector {
+        return Injector.create({
+            parent: this.injector,
+            providers: [
+                { provide: LoadRef, useValue: popupRef },
+                { provide: LoadContainerComponent, useValue: loadContainer },
+                { provide: LOAD_DATA, useValue: config }
+            ]
+        });
     }
 }

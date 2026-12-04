@@ -1,13 +1,34 @@
 {
   "name": "yeui",
-  "version": "1.7.0",
+  "version": "2.0.0",
   "description": "include weui and more under angular",
-  "main": "index.js",
+  "type": "module",
+  "main": "./dist/fesm2022/yeui.mjs",
+  "module": "./dist/fesm2022/yeui.mjs",
+  "types": "./dist/types/yeui.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/yeui.d.ts",
+      "default": "./dist/fesm2022/yeui.mjs"
+    },
+    "./package.json": {
+      "default": "./package.json"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist/fesm2022",
+    "dist/types",
+    "CHANGELOG.md"
+  ],
   "scripts": {
-    "prepublish": "npm run clean && tsc",
-    "clean": "rimraf index.js index.js.map index.d.ts src/**/*.js src/**/*.js.map src/**/*.d.ts linktest.tgz",
+    "build": "ng-packagr -p ng-package.json -c tsconfig.json",
+    "clean": "rimraf dist linktest.tgz",
+    "prepack": "npm run build",
+    "pack": "yarn pack --ignore-scripts --filename linktest.tgz",
     "link": "npm run pack && tar -zxf linktest.tgz && rimraf ../yeui-test/node_modules/yeui && mv package ../yeui-test/node_modules/yeui",
-    "pack": "npm run prepublish && yarn pack --filename linktest.tgz"
+    "lint": "eslint index.ts src",
+    "test": "npm run build && node --test tests/*.test.mjs"
   },
   "repository": {
     "type": "git",
@@ -25,26 +46,32 @@
   },
   "homepage": "https://github.com/yitimo/yeui#readme",
   "peerDependencies": {
-    "@angular/animations": ">=5.0.0",
-    "@angular/common": ">=5.0.0",
-    "@angular/core": ">=5.0.0",
-    "@angular/forms": ">=5.0.0",
-    "@angular/platform-browser": ">=5.0.0"
+    "@angular/animations": "^21.2.27",
+    "@angular/common": "^21.2.27",
+    "@angular/core": "^21.2.27",
+    "@angular/forms": "^21.2.27",
+    "@angular/platform-browser": "^21.2.27",
+    "rxjs": "^7.8.2"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
   },
   "devDependencies": {
-    "@angular/animations": "^5.1.3",
-    "@angular/common": "^5.1.3",
-    "@angular/compiler": "^5.1.3",
-    "@angular/core": "^5.1.3",
-    "@angular/forms": "^5.1.3",
-    "@angular/http": "^5.1.3",
-    "@angular/platform-browser": "^5.1.3",
-    "@angular/router": "^5.1.3",
-    "codelyzer": "~2.1.1",
-    "rimraf": "^2.6.2",
-    "rxjs": "^5.5.2",
-    "tslint": "~4.5.1",
-    "typescript": "2.4.2",
-    "zone.js": "~0.8.18"
+    "@angular-eslint/eslint-plugin": "^21.4.0",
+    "@angular/animations": "21.2.27",
+    "@angular/common": "21.2.27",
+    "@angular/compiler": "21.2.27",
+    "@angular/compiler-cli": "21.2.27",
+    "@angular/core": "21.2.27",
+    "@angular/forms": "21.2.27",
+    "@angular/platform-browser": "21.2.27",
+    "@typescript-eslint/parser": "^8.0.0",
+    "@typescript-eslint/utils": "^8.0.0",
+    "eslint": "^10.0.0",
+    "ng-packagr": "~21.2.7",
+    "rimraf": "^6.1.4",
+    "rxjs": "^7.8.2",
+    "typescript": "~5.9.3",
+    "zone.js": "~0.16.0"
   }
 }

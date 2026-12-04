@@ -9,12 +9,12 @@ let nextUniqueId = 0;
 
 export const RADIO_CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,
-    // tslint:disable-next-line:no-forward-ref
     useExisting: forwardRef(() => RadioDirective),
     multi: true
 };
 
 @Directive({
+    standalone: false,
     selector: 'div[ye-radio]',
     providers: [RADIO_CONTROL_VALUE_ACCESSOR]
 })
@@ -37,7 +37,6 @@ export class RadioDirective implements ControlValueAccessor {
      */
     @HostBinding('class.weui-cells') public cellsC: boolean = true;
     @HostBinding('class.weui-cells_radio') public radioC: boolean = true;
-    // tslint:disable-next-line:no-forward-ref
     @ContentChildren(forwardRef(() => RadioOptionComponent), { descendants: true })
     private options: QueryList<RadioOptionComponent>;
     private currentId: string;
@@ -95,8 +94,8 @@ export class RadioDirective implements ControlValueAccessor {
     // }
 }
 
-// tslint:disable-next-line:max-classes-per-file
 @Component({
+    standalone: false,
     selector: 'label[ye-radio-option]',
     template: `
     <div class="weui-cell__bd"><p style="margin: 0;"><ng-content></ng-content></p></div>

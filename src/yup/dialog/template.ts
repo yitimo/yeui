@@ -3,6 +3,7 @@ import { DIALOG_DATA, DialogConfig } from '../base/common';
 import { DialogRef } from './dialog.ref';
 
 @Component({
+    standalone: false,
     template: `
         <div class="weui-dialog__hd"><strong class="weui-dialog__title">{{data?.title || '消息'}}</strong></div>
         <div class="weui-dialog__bd">{{data?.body || ' '}}</div>

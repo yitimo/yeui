@@ -1,3 +1,11 @@
+## 2.0.0 (unreleased)
+
+### Breaking changes
+
+- Requires Angular 21.2.27 or later in the 21.x line and RxJS 7.8.2 or later in the 7.x line.
+- Ships an ES module with Angular partial compilation and TypeScript declarations. Import the public API from `yeui`. CommonJS and deep imports into `yeui/src` are no longer supported.
+- Applications that use `YupModule` must configure Angular animations at the application root. Import `BrowserAnimationsModule` in a root NgModule or register `provideAnimations()` when bootstrapping a standalone app. Tests can register `provideNoopAnimations()`.
+
 ## 1.7.0 (2018-01-14)
 ### Refactoring
 * Singlely export a ``yeuiThemeConfig()`` method to config the theme
