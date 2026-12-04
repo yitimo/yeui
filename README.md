@@ -5,6 +5,10 @@ include weui and more under angular
 I will edit it soon :)
 
 ## 使用
+yeui 2.x 适用于 Angular 21.2.27 及之后的 21.x 补丁版本，需要 RxJS 7.8.2 或更高的 7.x 版本。请从包入口 `yeui` 导入模块和组件。
+
+从源码构建时，使用 Node.js 22.19 和 Yarn Classic，先运行 `yarn install --frozen-lockfile`，再运行 `npm run build`。
+
 ```
 npm install --save yeui
 ```
@@ -16,9 +20,9 @@ yarn add yeui
 yeui中的弹出式消息组件，使用的是仿照 material2 的实现，动态创建angular组件
 1. 在跟模块中引入
 
-        import { YUPModule } from 'yeui';
+        import { YupModule } from 'yeui';
         @NgModule({
-            import: [YUPModule]
+            imports: [YupModule]
         })
         export class AppModule {}
 2. 页面中引入Yup

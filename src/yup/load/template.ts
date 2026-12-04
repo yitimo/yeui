@@ -2,6 +2,7 @@ import { Component, OnInit, Inject, ViewEncapsulation } from '@angular/core';
 import { LOAD_DATA, LoadConfig } from '../base/common';
 import { LoadRef } from './load.ref';
 @Component({
+    standalone: false,
     template: `
         <i [ngClass]="config?.type === 'load' ? 'weui-loading' : 'weui-icon-success-no-circle'" class="weui-icon_toast"></i>
         <p class="weui-toast__content">{{config?.body || ''}}</p>

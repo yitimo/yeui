@@ -1,4 +1,3 @@
-// tslint:disable:max-line-length
 export const weuiTheme = `/*!
 * WeUI v1.1.2 (https://github.com/weui/weui)
 * Copyright 2017 Tencent, Inc.

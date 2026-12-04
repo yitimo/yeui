@@ -9,12 +9,12 @@ let nextUniqueId = 0;
 
 export const CHECKBOX_OPTION_CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,
-    // tslint:disable-next-line:no-forward-ref
     useExisting: forwardRef(() => CheckBoxOptionComponent),
     multi: true
 };
 
 @Directive({
+    standalone: false,
     selector: 'div[ye-checkbox]'
 })
 export class CheckBoxDirective {
@@ -26,8 +26,8 @@ export class CheckBoxDirective {
     @HostBinding('class.weui-cells_checkbox') public checkboxC: boolean = true;
 }
 
-// tslint:disable-next-line:max-classes-per-file
 @Component({
+    standalone: false,
     selector: 'label[ye-checkbox-option]',
     template: `
     <div class="weui-cell__hd"><input [id]="id" type="checkbox" [attr.name]="name" (change)="ignoreInputChange($event)"

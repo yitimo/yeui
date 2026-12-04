@@ -1,10 +1,9 @@
-// tslint:disable:max-line-length
-// tslint:disable:max-classes-per-file
 import { Component, OnChanges, Input, SimpleChanges } from '@angular/core';
 import { AudioService } from './service';
 import { Audio } from './model';
 
 @Component({
+    standalone: false,
     selector: 'ytm-audio',
     template: `
         <div class="yudio-body">
@@ -89,6 +88,7 @@ export class AudioComponent implements OnChanges {
 }
 
 @Component({
+    standalone: false,
     selector: 'ytm-audio-ctrl',
     template: `
         <div class="btn" [ngStyle]="{ 'background-size': 'cover', 'background-color': theme, 'width': size[0], 'height': size[1], 'background-image': 'url(' + (cover ? data.Cover : '') + ')'}">

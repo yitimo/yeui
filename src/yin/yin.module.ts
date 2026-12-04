@@ -14,7 +14,7 @@ import { CheckBoxDirective, CheckBoxOptionComponent } from './checkbox';
 @NgModule({
     declarations: [
         ButtonComponent, PlainButtonComponent, InputDirective,
-        CellsDirective, CellsDirective, CellBdDirective,
+        CellsDirective, CellBdDirective,
         CellDirective, CellFtDirective, CellHdDirective,
         SelectorComponent,
         CheckBoxOptionComponent, RadioOptionComponent, RadioDirective, CheckBoxDirective
@@ -22,7 +22,7 @@ import { CheckBoxDirective, CheckBoxOptionComponent } from './checkbox';
     imports: [ CommonModule, FormsModule ],
     exports: [
         ButtonComponent, PlainButtonComponent, InputDirective,
-        CellsDirective, CellsDirective, CellBdDirective,
+        CellsDirective, CellBdDirective,
         CellDirective, CellFtDirective, CellHdDirective,
         SelectorComponent, RadioDirective, CheckBoxDirective,
         CheckBoxOptionComponent, RadioOptionComponent

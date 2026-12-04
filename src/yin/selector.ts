@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-// tslint:disable:max-classes-per-file
 
 @Component({
+    standalone: false,
     selector: 'ye-option',
     template: ``
 })
@@ -10,6 +10,7 @@ export class OptionComponent {
 }
 
 @Component({
+    standalone: false,
     selector: 'ye-selector',
     template: ``
 })

@@ -3,6 +3,7 @@ import { TOAST_DATA, ToastConfig } from '../base/common';
 import { ToastRef } from './toast.ref';
 
 @Component({
+    standalone: false,
     template: `{{config?.body}}`,
     encapsulation: ViewEncapsulation.None
 })

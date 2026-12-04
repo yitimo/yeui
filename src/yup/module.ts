@@ -21,11 +21,6 @@ import { LoadComponent } from './load/template';
     ],
     imports: [ BrowserAnimationsModule, CommonModule ],
     exports: [],
-    providers: [YUPService, Container],
-    entryComponents: [
-        DialogComponent, DialogContainerComponent,
-        ToastContainerComponent, ToastComponent,
-        LoadContainerComponent, LoadComponent
-    ]
+    providers: [YUPService, Container]
 })
 export class YupModule {}

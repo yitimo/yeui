@@ -1,14 +1,14 @@
+import { AnimationEvent } from '@angular/animations';
 import {
-    ComponentFactoryResolver, Injector, Component, ViewContainerRef, ViewChild,
+    Injector, Component, ViewChild,
     EventEmitter, ChangeDetectorRef, ChangeDetectionStrategy, ComponentRef, ViewEncapsulation
 } from '@angular/core';
-import { ComponentType, CONTAINER_DATA } from '../base/common';
+import { ComponentType } from '../base/common';
 import { ContainerHostDirective } from '../base/container-host';
-import { RootRef } from '../base/root.ref';
-import { ContainerRef } from '../base/container.ref';
 import { toast } from '../animations';
 
 @Component({
+    standalone: false,
     template: `
         <div class="yeui-toast-body" [@toast]="_state" (@toast.start)="_onAnimationStart($event)" (@toast.done)="_onAnimationDone($event)">
             <ng-template yupHost></ng-template>
@@ -33,10 +33,8 @@ export class ToastContainerComponent {
     public _state: 'void' | 'enter' | 'exit' = 'enter';
     private isAnimating = false;
     private disposeFn: (() => void) | null;
-    @ViewChild(ContainerHostDirective) private host: ContainerHostDirective;
+    @ViewChild(ContainerHostDirective, { static: true }) private host: ContainerHostDirective;
     constructor(
-        private viewContainerRef: ViewContainerRef,
-        private componentFactoryResolver: ComponentFactoryResolver,
         private changeDetectorRef: ChangeDetectorRef
     ) {}
     public attachComponent<T>(component: ComponentType<T>, injector: Injector): ComponentRef<T> {

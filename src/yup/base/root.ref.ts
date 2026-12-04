@@ -1,20 +1,19 @@
 import {
-    ComponentFactoryResolver,
+    createComponent,
+    EnvironmentInjector,
     ApplicationRef,
     Injector,
     ComponentRef,
-    EmbeddedViewRef,
-    InjectionToken
+    EmbeddedViewRef
 } from '@angular/core';
-import { ComponentType, ContainerConfig, PortalInjector, CONTAINER_DATA } from './common';
-import { ContainerRef } from './container.ref';
+import { ComponentType, ContainerConfig, CONTAINER_DATA } from './common';
 
 export class RootRef {
     private disposeFn: (() => void) | null;
     private isDisposed: boolean = false;
     constructor(
         private rootDOM: HTMLElement,
-        private componentFactoryResolver: ComponentFactoryResolver,
+        private environmentInjector: EnvironmentInjector,
         private appRef: ApplicationRef,
         private injector: Injector
     ) {}
@@ -26,19 +25,20 @@ export class RootRef {
         containerComponent: ComponentType<T>,
         containerConfig: ContainerConfig
     ) {
-        const componentFactory = this.componentFactoryResolver.resolveComponentFactory(containerComponent);
-        let componentRef: ComponentRef<T>;
-        // 这一步要把遮罩的配置作为服务注入容器组件
-        const injectionTokens = new WeakMap();
-        injectionTokens.set(CONTAINER_DATA, containerConfig || {});
-
-        componentRef = componentFactory.create(new PortalInjector(this.injector, injectionTokens));
+        const componentRef = createComponent(containerComponent, {
+            environmentInjector: this.environmentInjector,
+            elementInjector: Injector.create({
+                parent: this.injector,
+                providers: [{ provide: CONTAINER_DATA, useValue: containerConfig || {} }]
+            })
+        });
         this.appRef.attachView(componentRef.hostView);
         this.setDisposeFn(() => {
           this.appRef.detachView(componentRef.hostView);
           componentRef.destroy();
         });
         this.rootDOM.appendChild(this.getComponentRootNode(componentRef));
+        componentRef.changeDetectorRef.detectChanges();
         return componentRef;
     }
 
